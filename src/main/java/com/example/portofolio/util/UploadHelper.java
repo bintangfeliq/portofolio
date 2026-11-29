@@ -21,7 +21,21 @@ import org.springframework.web.multipart.MultipartFile;
 public class UploadHelper {
 
     public static final Set<String> IMAGE_EXTENSIONS = Set.of("png", "jpg", "jpeg", "webp", "gif");
+    public static final Set<String> VIDEO_EXTENSIONS = Set.of("mp4", "webm");
+    public static final Set<String> PROJECT_MEDIA_EXTENSIONS = Set.of("png", "jpg", "jpeg", "webp", "gif", "mp4", "webm");
     public static final Set<String> CV_EXTENSIONS = Set.of("pdf", "doc", "docx", "png", "jpg", "jpeg", "webp");
+
+    public static boolean isVideoFilename(String filename) {
+        if (filename == null || filename.isBlank()) {
+            return false;
+        }
+        String lower = filename.toLowerCase(Locale.ROOT);
+        int q = lower.indexOf('?');
+        if (q >= 0) {
+            lower = lower.substring(0, q);
+        }
+        return lower.endsWith(".mp4") || lower.endsWith(".webm");
+    }
 
     @Value("${app.upload.dir:uploads/}")
     private String uploadDir;

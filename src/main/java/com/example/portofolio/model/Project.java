@@ -30,9 +30,19 @@ public class Project {
     @OneToMany(mappedBy = "project", cascade = CascadeType.ALL)
     private List<Gambar> gambar;
 
+    public List<Gambar> getPreviewImages() {
+        if (gambar == null || gambar.isEmpty()) {
+            return List.of();
+        }
+        return gambar.stream()
+                .filter(g -> g != null && g.getGambar() != null && !g.isVideo())
+                .toList();
+    }
+
     public String getGambarUrl() {
-        if (gambar != null && !gambar.isEmpty() && gambar.get(0).getGambar() != null) {
-            return "/uploads/" + gambar.get(0).getGambar();
+        List<Gambar> previews = getPreviewImages();
+        if (!previews.isEmpty()) {
+            return "/uploads/" + previews.get(0).getGambar();
         }
         return "/images/brow.png";
     }

@@ -72,7 +72,7 @@ public class ProjectController {
         }
         for (MultipartFile file : files) {
             if (file != null && !file.isEmpty()) {
-                String nama = uploadHelper.saveFile(file, UploadHelper.IMAGE_EXTENSIONS, true);
+                String nama = uploadHelper.saveFile(file, UploadHelper.PROJECT_MEDIA_EXTENSIONS, true);
                 if (nama != null) {
                     Gambar gambar = new Gambar();
                     gambar.setGambar(nama);

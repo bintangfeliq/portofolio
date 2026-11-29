@@ -1,5 +1,7 @@
 package com.example.portofolio.model;
 
+import com.example.portofolio.util.UploadHelper;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -23,4 +25,8 @@ public class Gambar {
     @ManyToOne
     @JoinColumn(name = "project_id")
     private Project project;
+
+    public boolean isVideo() {
+        return UploadHelper.isVideoFilename(gambar);
+    }
 }

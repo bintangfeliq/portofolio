@@ -17,8 +17,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" th:href="@{/css/style.css(v='56')}" href="/css/style.css?v=56">
-    <link rel="stylesheet" th:href="@{/css/tentang.css(v='51')}" href="/css/tentang.css?v=51">
+    <link rel="stylesheet" th:href="@{/css/style.css(v='63')}" href="/css/style.css?v=63">
+    <link rel="stylesheet" th:href="@{/css/tentang.css(v='52')}" href="/css/tentang.css?v=52">
     <link rel="stylesheet" th:href="@{/css/container-scroll.css(v='2')}" href="/css/container-scroll.css?v=2" media="print" onload="this.media='all'">
     <link rel="stylesheet" th:href="@{/css/skill-scroller.css(v='3')}" href="/css/skill-scroller.css?v=3" media="print" onload="this.media='all'">
     <link rel="stylesheet" th:href="@{/css/scroll-animation.css}">
@@ -128,11 +128,14 @@
                                 <a href="#kontak" class="comic-btn-primary"><i
                                         class="bi bi-chat-text-fill"></i><span>Hubungi Saya</span><i
                                         class="bi bi-arrow-right"></i></a>
-                                <a th:if="${profil != null and profil.cv != null and !#strings.isEmpty(profil.cv)}"
-                                    th:href="@{'/uploads/' + ${profil.cv}}" target="_blank" rel="noopener noreferrer"
+                                <button type="button"
+                                    th:if="${profil != null and profil.cv != null and !#strings.isEmpty(profil.cv)}"
+                                    th:data-cv-url="@{'/uploads/' + ${profil.cv}}"
+                                    th:data-cv-name="${profil.cv}"
+                                    onclick="openCvModal(this)"
                                     class="comic-btn-secondary"><i class="bi bi-file-earmark-person-fill"></i>
                                     <span>Lihat CV</span>
-                                </a>
+                                </button>
                             </div>
                         </div>
 
@@ -381,22 +384,22 @@
 
                                     <div class="papers-wrapper">
                                         <div class="paper paper-left"
-                                            th:if="${project.gambar != null and #lists.size(project.gambar) >= 2}">
-                                            <img th:src="@{'/uploads/' + ${project.gambar[1].gambar}}"
+                                            th:if="${project.previewImages != null and #lists.size(project.previewImages) >= 2}">
+                                            <img th:src="@{'/uploads/' + ${project.previewImages[1].gambar}}"
                                                 th:alt="${project.namaProject}" class="project-preview-img" loading="lazy"
                                                 decoding="async" width="114" height="128">
                                         </div>
 
                                         <div class="paper paper-center"
-                                            th:if="${project.gambar != null and !#lists.isEmpty(project.gambar)}">
-                                            <img th:src="@{'/uploads/' + ${project.gambar[0].gambar}}"
+                                            th:if="${project.previewImages != null and !#lists.isEmpty(project.previewImages)}">
+                                            <img th:src="@{'/uploads/' + ${project.previewImages[0].gambar}}"
                                                 th:alt="${project.namaProject}" class="project-preview-img" loading="lazy"
                                                 decoding="async" width="126" height="154">
                                         </div>
 
                                         <div class="paper paper-right"
-                                            th:if="${project.gambar != null and #lists.size(project.gambar) >= 3}">
-                                            <img th:src="@{'/uploads/' + ${project.gambar[2].gambar}}"
+                                            th:if="${project.previewImages != null and #lists.size(project.previewImages) >= 3}">
+                                            <img th:src="@{'/uploads/' + ${project.previewImages[2].gambar}}"
                                                 th:alt="${project.namaProject}" class="project-preview-img" loading="lazy"
                                                 decoding="async" width="108" height="120">
                                         </div>
@@ -486,6 +489,28 @@
         </div>
     </div>
 
+    <div id="cvModal" class="project-modal-overlay" role="dialog" aria-modal="true" aria-label="Curriculum Vitae">
+        <div class="project-modal-card cv-modal-card">
+            <button type="button" class="modal-close-btn cv-modal-close-btn" onclick="closeCvModal()" aria-label="Tutup">
+                <svg class="cv-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div id="cvPreviewArea" class="cv-modal-preview"></div>
+            <div class="cv-modal-footer">
+                <a id="cvDownloadBtn" href="#" download class="cv-download-btn">
+                    <svg class="cv-download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>Unduh CV</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <script defer th:src="@{/js/main.js(v='30')}" src="/js/main.js?v=30"></script>
     <script defer th:src="@{/js/container-scroll.js(v='2')}" src="/js/container-scroll.js?v=2"></script>
     <script defer th:src="@{/js/skill-scroller.js(v='2')}" src="/js/skill-scroller.js?v=2"></script>
@@ -493,7 +518,7 @@
     <script defer th:src="@{/js/scroll-animation.js}"></script>
     <script defer th:src="@{/js/kinetic-grid.js(v='3')}" src="/js/kinetic-grid.js?v=3"></script>
     <script defer th:src="@{/js/profile-3d.js(v='4')}" src="/js/profile-3d.js?v=4"></script>
-    <script defer th:src="@{/js/project-modal.js(v='4')}" src="/js/project-modal.js?v=4"></script>
+    <script defer th:src="@{/js/project-modal.js(v='9')}" src="/js/project-modal.js?v=9"></script>
 </body>
 
 </html>

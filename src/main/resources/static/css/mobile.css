@@ -345,8 +345,8 @@ main {
 .mz-section-white {
     background-color: var(--mz-cream);
     background-image:
-        linear-gradient(rgba(13, 13, 13, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(13, 13, 13, 0.05) 1px, transparent 1px);
+        linear-gradient(rgba(13, 13, 13, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13, 13, 13, 0.07) 1px, transparent 1px);
     background-size: 28px 28px;
     color: var(--mz-ink);
 }

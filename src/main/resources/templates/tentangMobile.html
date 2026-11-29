@@ -16,13 +16,13 @@
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Syne:wght@800;900&display=swap">
     </noscript>
-    <link rel="stylesheet" th:href="@{/css/style.css(v='56')}" href="/css/style.css?v=56" media="print" onload="this.media='all'">
-    <link rel="stylesheet" th:href="@{/css/tentang.css(v='51')}" href="/css/tentang.css?v=51" media="print" onload="this.media='all'">
+    <link rel="stylesheet" th:href="@{/css/style.css(v='63')}" href="/css/style.css?v=63" media="print" onload="this.media='all'">
+    <link rel="stylesheet" th:href="@{/css/tentang.css(v='52')}" href="/css/tentang.css?v=52" media="print" onload="this.media='all'">
     <noscript>
-        <link rel="stylesheet" th:href="@{/css/style.css(v='56')}" href="/css/style.css?v=56">
-        <link rel="stylesheet" th:href="@{/css/tentang.css(v='51')}" href="/css/tentang.css?v=51">
+        <link rel="stylesheet" th:href="@{/css/style.css(v='63')}" href="/css/style.css?v=63">
+        <link rel="stylesheet" th:href="@{/css/tentang.css(v='52')}" href="/css/tentang.css?v=52">
     </noscript>
-    <link rel="stylesheet" th:href="@{/css/mobile.css(v='39')}" href="/css/mobile.css?v=39">
+    <link rel="stylesheet" th:href="@{/css/mobile.css(v='40')}" href="/css/mobile.css?v=40">
 </head>
 
 <body class="mz-body">
@@ -45,6 +45,7 @@
         <symbol id="bi-arrow-up-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></symbol>
         <symbol id="bi-chevron-left" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/></symbol>
         <symbol id="bi-chevron-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></symbol>
+        <symbol id="bi-download" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/></symbol>
     </svg>
 
     <header class="mz-header">
@@ -130,12 +131,15 @@
                             <span>Hubungi Saya</span>
                             <i class="bi"><svg class="mz-bi-svg" aria-hidden="true"><use href="#bi-arrow-right"/></svg></i>
                         </a>
-                        <a th:if="${profil != null and profil.cv != null and !#strings.isEmpty(profil.cv)}"
-                            th:href="@{'/uploads/' + ${profil.cv}}" target="_blank" rel="noopener noreferrer"
+                        <button type="button"
+                            th:if="${profil != null and profil.cv != null and !#strings.isEmpty(profil.cv)}"
+                            th:data-cv-url="@{'/uploads/' + ${profil.cv}}"
+                            th:data-cv-name="${profil.cv}"
+                            onclick="openCvModal(this)"
                             class="mz-btn-secondary">
                             <i class="bi"><svg class="mz-bi-svg" aria-hidden="true"><use href="#bi-file-earmark-person-fill"/></svg></i>
                             <span>Lihat CV</span>
-                        </a>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -181,22 +185,22 @@
 
                         <div class="papers-wrapper">
                             <div class="paper paper-left"
-                                th:if="${project.gambar != null and #lists.size(project.gambar) >= 2}">
-                                <img th:src="@{'/uploads/' + ${project.gambar[1].gambar}}"
+                                th:if="${project.previewImages != null and #lists.size(project.previewImages) >= 2}">
+                                <img th:src="@{'/uploads/' + ${project.previewImages[1].gambar}}"
                                     th:alt="${project.namaProject}" class="project-preview-img" loading="lazy"
                                     decoding="async" width="94" height="106">
                             </div>
 
                             <div class="paper paper-center"
-                                th:if="${project.gambar != null and !#lists.isEmpty(project.gambar)}">
-                                <img th:src="@{'/uploads/' + ${project.gambar[0].gambar}}"
+                                th:if="${project.previewImages != null and !#lists.isEmpty(project.previewImages)}">
+                                <img th:src="@{'/uploads/' + ${project.previewImages[0].gambar}}"
                                     th:alt="${project.namaProject}" class="project-preview-img" loading="lazy"
                                     decoding="async" width="104" height="127">
                             </div>
 
                             <div class="paper paper-right"
-                                th:if="${project.gambar != null and #lists.size(project.gambar) >= 3}">
-                                <img th:src="@{'/uploads/' + ${project.gambar[2].gambar}}"
+                                th:if="${project.previewImages != null and #lists.size(project.previewImages) >= 3}">
+                                <img th:src="@{'/uploads/' + ${project.previewImages[2].gambar}}"
                                     th:alt="${project.namaProject}" class="project-preview-img" loading="lazy"
                                     decoding="async" width="89" height="99">
                             </div>
@@ -334,8 +338,30 @@
         </div>
     </div>
 
+    <div id="cvModal" class="project-modal-overlay" role="dialog" aria-modal="true" aria-label="Curriculum Vitae">
+        <div class="project-modal-card cv-modal-card">
+            <button type="button" class="modal-close-btn cv-modal-close-btn" onclick="closeCvModal()" aria-label="Tutup">
+                <svg class="cv-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div id="cvPreviewArea" class="cv-modal-preview"></div>
+            <div class="cv-modal-footer">
+                <a id="cvDownloadBtn" href="#" download class="cv-download-btn">
+                    <svg class="cv-download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>Unduh CV</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <script defer th:src="@{/js/profile-3d.js(v='5')}" src="/js/profile-3d.js?v=5"></script>
-    <script defer th:src="@{/js/project-modal.js(v='4')}" src="/js/project-modal.js?v=4"></script>
+    <script defer th:src="@{/js/project-modal.js(v='9')}" src="/js/project-modal.js?v=9"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const iconMap = {

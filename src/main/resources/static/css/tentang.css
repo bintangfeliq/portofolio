@@ -782,6 +782,11 @@ main,
     width: 100%;
     height: 100vh;
     background-color: #ffffff !important;
+    background-image:
+        linear-gradient(rgba(13, 13, 13, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13, 13, 13, 0.07) 1px, transparent 1px) !important;
+    background-size: 36px 36px !important;
+    background-position: 0 0 !important;
     overflow: hidden !important;
     will-change: transform;
     backface-visibility: hidden;
@@ -988,7 +993,7 @@ main,
 }
 
 .edu-row-btn:hover {
-    background-color: #f4f4f5 !important;
+    background-color: rgba(13, 13, 13, 0.04) !important;
 }
 
 .edu-chevron {
@@ -1095,6 +1100,11 @@ main,
     width: 100% !important;
     height: 100vh !important;
     background-color: #ffffff !important;
+    background-image:
+        linear-gradient(rgba(13, 13, 13, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13, 13, 13, 0.07) 1px, transparent 1px) !important;
+    background-size: 36px 36px !important;
+    background-position: 0 0 !important;
     color: #0d0d0d !important;
     z-index: 2 !important;
     display: flex !important;
@@ -1445,6 +1455,11 @@ main,
         height: auto !important;
         justify-content: flex-start !important;
         background-color: #ffffff !important;
+        background-image:
+            linear-gradient(rgba(13, 13, 13, 0.07) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(13, 13, 13, 0.07) 1px, transparent 1px) !important;
+        background-size: 36px 36px !important;
+        background-position: 0 0 !important;
         order: 2;
         pointer-events: auto !important;
     }

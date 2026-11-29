@@ -18,7 +18,7 @@ public class GlobalExceptionHandler {
                                       HttpServletRequest request,
                                       RedirectAttributes redirectAttributes) {
         redirectAttributes.addFlashAttribute("errorMessage",
-                "Ukuran file terlalu besar. Maksimal 10 MB per file atau 50 MB total.");
+                "Ukuran file terlalu besar. Maksimal 25 MB per file atau 50 MB total.");
         return "redirect:" + resolveSafeRedirectTarget(request);
     }
 

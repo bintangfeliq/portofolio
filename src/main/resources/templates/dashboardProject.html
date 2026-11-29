@@ -99,12 +99,12 @@
                             </div>
 
                             <div class="comic-form-group">
-                                <label for="files" class="comic-form-label">Unggah Foto Project</label>
+                                <label for="files" class="comic-form-label">Unggah Foto / Video Project</label>
                                 <input type="file"
                                        id="files"
                                        name="files"
                                        class="comic-form-control"
-                                       accept="image/*"
+                                       accept="image/*,video/mp4,video/webm"
                                        multiple>
                                 
                                                                 <div id="previewContainer" style="display: none; margin-top: 0.75rem; padding: 0.75rem; background: #0e0e16; border: 1.5px dashed rgba(255,255,255,0.15); border-radius: 6px;">
@@ -187,33 +187,48 @@
                 previewContainer.style.display = files.length > 0 ? 'block' : 'none';
                 if (!files.length) return;
 
-                previewCount.textContent = `${files.length} foto dipilih`;
-                files.filter((file) => file.type.startsWith('image/')).forEach((file) => {
-                    const reader = new FileReader();
-                    reader.onload = (e) => {
-                        const item = document.createElement('div');
-                        Object.assign(item.style, {
-                            position: 'relative',
-                            height: '70px',
-                            borderRadius: '5px',
-                            overflow: 'hidden',
-                            border: '1px solid rgba(255, 255, 255, 0.2)',
-                            background: '#1a1a24'
-                        });
+                previewCount.textContent = `${files.length} media dipilih`;
+                files.filter((file) => file.type.startsWith('image/') || file.type.startsWith('video/')).forEach((file) => {
+                    const item = document.createElement('div');
+                    Object.assign(item.style, {
+                        position: 'relative',
+                        height: '70px',
+                        borderRadius: '5px',
+                        overflow: 'hidden',
+                        border: '1px solid rgba(255, 255, 255, 0.2)',
+                        background: '#1a1a24'
+                    });
 
-                        const img = document.createElement('img');
-                        img.src = e.target.result;
-                        img.title = file.name;
-                        Object.assign(img.style, {
+                    if (file.type.startsWith('video/')) {
+                        const video = document.createElement('video');
+                        video.src = URL.createObjectURL(file);
+                        video.muted = true;
+                        video.playsInline = true;
+                        video.preload = 'metadata';
+                        video.title = file.name;
+                        Object.assign(video.style, {
                             width: '100%',
                             height: '100%',
                             objectFit: 'cover'
                         });
-
-                        item.appendChild(img);
+                        item.appendChild(video);
                         previewGrid.appendChild(item);
-                    };
-                    reader.readAsDataURL(file);
+                    } else {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            const img = document.createElement('img');
+                            img.src = e.target.result;
+                            img.title = file.name;
+                            Object.assign(img.style, {
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'cover'
+                            });
+                            item.appendChild(img);
+                            previewGrid.appendChild(item);
+                        };
+                        reader.readAsDataURL(file);
+                    }
                 });
             });
 
